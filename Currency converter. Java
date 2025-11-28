@@ -1,0 +1,66 @@
+import java.util.Scanner;
+
+public class CurrencyConverter {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Example conversion rates (you can update these)
+        double usdToInr = 83.20;
+        double eurToInr = 89.50;
+        double usdToEur = 0.93;
+
+        System.out.println("===== Currency Converter =====");
+        System.out.println("1. USD to INR");
+        System.out.println("2. INR to USD");
+        System.out.println("3. EUR to INR");
+        System.out.println("4. INR to EUR");
+        System.out.println("5. USD to EUR");
+        System.out.println("6. EUR to USD");
+        System.out.print("Choose an option: ");
+        int choice = sc.nextInt();
+
+        System.out.print("Enter amount: ");
+        double amount = sc.nextDouble();
+
+        double result = 0;
+
+        switch (choice) {
+            case 1:
+                result = amount * usdToInr;
+                System.out.println("USD to INR: " + result);
+                break;
+
+            case 2:
+                result = amount / usdToInr;
+                System.out.println("INR to USD: " + result);
+                break;
+
+            case 3:
+                result = amount * eurToInr;
+                System.out.println("EUR to INR: " + result);
+                break;
+
+            case 4:
+                result = amount / eurToInr;
+                System.out.println("INR to EUR: " + result);
+                break;
+
+            case 5:
+                result = amount * usdToEur;
+                System.out.println("USD to EUR: " + result);
+                break;
+
+            case 6:
+                result = amount / usdToEur;
+                System.out.println("EUR to USD: " + result);
+                break;
+
+            default:
+                System.out.println("Invalid option!");
+                return;
+        }
+
+        sc.close();
+    }
+}
